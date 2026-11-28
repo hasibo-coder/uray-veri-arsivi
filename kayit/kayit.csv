@@ -1,18 +1,18 @@
-zaman_utc,urun,kosu,tip,durum,parametreler,atlanan,dosya,boyut_kb,not
-2026-11-28 10:10,hres,2026112600,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261126/00z/hres_fc_turkiye_2026112600.nc,1005,
-2026-11-28 10:13,hres,2026112606,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261126/06z/hres_fc_turkiye_2026112606.nc,814,
-2026-11-28 10:17,hres,2026112612,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261126/12z/hres_fc_turkiye_2026112612.nc,1016,
-2026-11-28 10:21,hres,2026112618,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261126/18z/hres_fc_turkiye_2026112618.nc,820,
-2026-11-28 10:25,hres,2026112700,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261127/00z/hres_fc_turkiye_2026112700.nc,1024,
-2026-11-28 10:28,hres,2026112706,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261127/06z/hres_fc_turkiye_2026112706.nc,833,
-2026-11-28 10:32,hres,2026112712,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261127/12z/hres_fc_turkiye_2026112712.nc,1041,
-2026-11-28 10:35,hres,2026112718,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261127/18z/hres_fc_turkiye_2026112718.nc,850,
-2026-11-28 10:39,hres,2026112800,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261128/00z/hres_fc_turkiye_2026112800.nc,1065,
-2026-11-28 10:40,ens,2026112600,cf,bulunamadi,,2t 10u 10v 10fg tp,,,Koşu sunucuda yok (henüz yayımlanmadı veya silindi)
-2026-11-28 10:51,ens,2026112600,pf,tamam,2t 10u 10v 10fg tp,,ecmwf/ens/20261126/00z/ens_pf_bolu_koridoru_2026112600.nc,769,
-2026-11-28 10:54,ens,2026112700,cf,bulunamadi,,2t 10u 10v 10fg tp,,,Koşu sunucuda yok (henüz yayımlanmadı veya silindi)
-2026-11-28 11:05,ens,2026112700,pf,tamam,2t 10u 10v 10fg tp,,ecmwf/ens/20261127/00z/ens_pf_bolu_koridoru_2026112700.nc,792,
-2026-11-28 11:07,ens,2026112800,cf,bulunamadi,,2t 10u 10v 10fg tp,,,Koşu sunucuda yok (henüz yayımlanmadı veya silindi)
+zaman_utc,urun,kosu,tip,durum,parametreler,atlanan,dosya,boyut_kb,sure_sn,not
+2026-11-28 10:10,hres,2026112600,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261126/00z/hres_fc_turkiye_2026112600.nc,1005,,iptal edilen çalıştırma (46133513967): dosya Release'e yüklenmedi
+2026-11-28 10:13,hres,2026112606,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261126/06z/hres_fc_turkiye_2026112606.nc,814,,iptal edilen çalıştırma (46133513967): dosya Release'e yüklenmedi
+2026-11-28 10:17,hres,2026112612,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261126/12z/hres_fc_turkiye_2026112612.nc,1016,,iptal edilen çalıştırma (46133513967): dosya Release'e yüklenmedi
+2026-11-28 10:21,hres,2026112618,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261126/18z/hres_fc_turkiye_2026112618.nc,820,,iptal edilen çalıştırma (46133513967): dosya Release'e yüklenmedi
+2026-11-28 10:25,hres,2026112700,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261127/00z/hres_fc_turkiye_2026112700.nc,1024,,iptal edilen çalıştırma (46133513967): dosya Release'e yüklenmedi
+2026-11-28 10:28,hres,2026112706,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261127/06z/hres_fc_turkiye_2026112706.nc,833,,iptal edilen çalıştırma (46133513967): dosya Release'e yüklenmedi
+2026-11-28 10:32,hres,2026112712,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261127/12z/hres_fc_turkiye_2026112712.nc,1041,,iptal edilen çalıştırma (46133513967): dosya Release'e yüklenmedi
+2026-11-28 10:35,hres,2026112718,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261127/18z/hres_fc_turkiye_2026112718.nc,850,,iptal edilen çalıştırma (46133513967): dosya Release'e yüklenmedi
+2026-11-28 10:39,hres,2026112800,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261128/00z/hres_fc_turkiye_2026112800.nc,1065,,iptal edilen çalıştırma (46133513967): dosya Release'e yüklenmedi
+2026-11-28 10:40,ens,2026112600,cf,bulunamadi,,2t 10u 10v 10fg tp,,,,Koşu sunucuda yok (henüz yayımlanmadı veya silindi)
+2026-11-28 10:51,ens,2026112600,pf,tamam,2t 10u 10v 10fg tp,,ecmwf/ens/20261126/00z/ens_pf_bolu_koridoru_2026112600.nc,769,,iptal edilen çalıştırma (46133513967): dosya Release'e yüklenmedi
+2026-11-28 10:54,ens,2026112700,cf,bulunamadi,,2t 10u 10v 10fg tp,,,,Koşu sunucuda yok (henüz yayımlanmadı veya silindi)
+2026-11-28 11:05,ens,2026112700,pf,tamam,2t 10u 10v 10fg tp,,ecmwf/ens/20261127/00z/ens_pf_bolu_koridoru_2026112700.nc,792,,iptal edilen çalıştırma (46133513967): dosya Release'e yüklenmedi
+2026-11-28 11:07,ens,2026112800,cf,bulunamadi,,2t 10u 10v 10fg tp,,,,Koşu sunucuda yok (henüz yayımlanmadı veya silindi)
 2026-11-28 11:24,hres,2026112600,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261126/00z/hres_fc_turkiye_2026112600.nc,1005,211,
 2026-11-28 11:27,hres,2026112606,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261126/06z/hres_fc_turkiye_2026112606.nc,814,164,
 2026-11-28 11:28,ens,2026112600,cf,bulunamadi,,10fg tp 2t,,,15,Koşu sunucuda yok (henüz yayımlanmadı veya silindi)

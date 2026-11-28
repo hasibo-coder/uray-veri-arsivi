@@ -206,7 +206,7 @@ def indir_parametre_parametre(client, urun: Urun, kosu: dt.datetime, tip: str, h
                 indirilen.append(prm)
             except Exception as e:  # sunucuda yoksa ya da henüz yayımlanmadıysa
                 atlanan.append(prm)
-                log.debug("  %s atlandı: %s", prm, str(e)[:150])
+                log.warning("  %s %s atlandı: %s: %s", tip, prm, type(e).__name__, str(e)[:200])
             finally:
                 if parca.exists():
                     parca.unlink()
