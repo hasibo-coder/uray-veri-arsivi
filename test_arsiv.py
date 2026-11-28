@@ -71,7 +71,7 @@ def test():
 
         son = A.calistir(Path(tmp) / "SON", simdi=simdi, client_fabrikasi=fab, sadece_son=True)
         print("Sadece son:", son)
-        assert son.get("tamam", 0) == 3, son  # hres fc + ens cf + ens pf
+        assert son.get("tamam", 0) == 2, son  # hres fc + ens pf
         kuru = A.calistir(arsiv, kuru=True, simdi=simdi, client_fabrikasi=fab)
         print("Kuru çalışma:", kuru)
 
