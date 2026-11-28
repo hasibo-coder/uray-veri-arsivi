@@ -31,6 +31,7 @@ import os
 import shutil
 import sys
 import tempfile
+import time
 import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -88,13 +89,13 @@ URUNLER = [
         stream="enfo",
         tipler=["cf", "pf"],
         kosular=[0],
-        adimlar=_adimlar(0, 72, 6),
-        parametreler=["2t", "10u", "10v", "10fg", "tp"],
+        adimlar=_adimlar(0, 72, 12),
+        parametreler=["10fg", "tp", "2t"],
         bolge="bolu_koridoru",
     ),
 ]
 
-KAYIT_ALANLARI = ["zaman_utc", "urun", "kosu", "tip", "durum", "parametreler", "atlanan", "dosya", "boyut_kb", "not"]
+KAYIT_ALANLARI = ["zaman_utc", "urun", "kosu", "tip", "durum", "parametreler", "atlanan", "dosya", "boyut_kb", "sure_sn", "not"]
 
 warnings.filterwarnings("ignore", category=FutureWarning)
 log = logging.getLogger("uray.arsiv")
@@ -221,6 +222,7 @@ def isle_kosu(client, urun: Urun, kosu: dt.datetime, tip: str, arsiv: Path, kuru
         return "kuru"
 
     log.info("İndiriliyor: %s %s %s", urun.ad, tip, kosu.strftime("%Y-%m-%d %HZ"))
+    t0 = time.monotonic()
     with tempfile.TemporaryDirectory(prefix="uray_") as tmp:
         grib = Path(tmp) / "veri.grib2"
         indirilen, atlanan = indir_parametre_parametre(client, urun, kosu, tip, grib)
@@ -228,6 +230,7 @@ def isle_kosu(client, urun: Urun, kosu: dt.datetime, tip: str, arsiv: Path, kuru
             "zaman_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"),
             "urun": urun.ad, "kosu": kosu.strftime("%Y%m%d%H"), "tip": tip,
             "parametreler": " ".join(indirilen), "atlanan": " ".join(atlanan),
+            "sure_sn": round(time.monotonic() - t0),
         }
         if not indirilen:
             satir["durum"] = "bulunamadi"
@@ -244,7 +247,8 @@ def isle_kosu(client, urun: Urun, kosu: dt.datetime, tip: str, arsiv: Path, kuru
                 "olusturan": "URAY ecmwf_arsiv.py",
             })
             boyut = hedef.stat().st_size // 1024
-            satir.update(durum="tamam", dosya=str(hedef.relative_to(arsiv)), boyut_kb=boyut)
+            satir.update(durum="tamam", dosya=str(hedef.relative_to(arsiv)), boyut_kb=boyut,
+                         sure_sn=round(time.monotonic() - t0))
             kayit_ekle(arsiv, satir)
             log.info("  Kaydedildi (%d KB). Atlanan parametreler: %s", boyut, atlanan or "yok")
             return "tamam"
@@ -257,7 +261,7 @@ def isle_kosu(client, urun: Urun, kosu: dt.datetime, tip: str, arsiv: Path, kuru
 
 
 def calistir(arsiv: Path, kuru: bool = False, simdi: dt.datetime | None = None, client_fabrikasi=None,
-             urunler: list[str] | None = None, sadece_son: bool = False) -> dict:
+             urunler: list[str] | None = None, sadece_son: bool = False, en_fazla: int | None = None) -> dict:
     simdi = simdi or dt.datetime.now(dt.timezone.utc)
     if client_fabrikasi is None:
         from ecmwf.opendata import Client
@@ -275,12 +279,18 @@ def calistir(arsiv: Path, kuru: bool = False, simdi: dt.datetime | None = None, 
         adaylar = aday_kosular(simdi - dt.timedelta(hours=8), urun.kosular, ARKA_PENCERE_SAAT - 8)
         if sadece_son:
             adaylar = list(reversed(adaylar))  # en yeniden eskiye; ilk başarılıda dur
+        yeni = 0
         for kosu in adaylar:
+            if en_fazla is not None and yeni >= en_fazla:
+                log.info("%s: bu çalıştırmada en fazla %d koşu; kalanlar sonraki çalıştırmada.", urun.ad, en_fazla)
+                break
             sonuclar = []
             for tip in urun.tipler:
                 d = isle_kosu(client, urun, kosu, tip, arsiv, kuru)
                 ozet[d] = ozet.get(d, 0) + 1
                 sonuclar.append(d)
+            if "tamam" in sonuclar:
+                yeni += 1
             if sadece_son and any(r in ("tamam", "zaten_var", "kuru") for r in sonuclar):
                 break
     return ozet
@@ -294,6 +304,7 @@ def main(argv=None):
                     help="Yalnız bu ürünleri işle (ör. --urun hres)")
     ap.add_argument("--sadece-son", action="store_true",
                     help="Her üründe yalnız mevcut en yeni koşuyu indir (ilk deneme için)")
+    ap.add_argument("--en-fazla", type=int, help="Ürün başına bu çalıştırmada indirilecek en fazla koşu sayısı")
     ap.add_argument("--mevcut", type=Path, help="Zaten arşivlenmiş dosya adları (satır başına bir ad)")
     ap.add_argument("-v", "--ayrintili", action="store_true")
     a = ap.parse_args(argv)
@@ -307,7 +318,7 @@ def main(argv=None):
         handlers=[logging.StreamHandler(sys.stdout),
                   logging.FileHandler(a.arsiv / "arsiv.log", encoding="utf-8")],
     )
-    ozet = calistir(a.arsiv, kuru=a.kuru, urunler=a.urun, sadece_son=a.sadece_son)
+    ozet = calistir(a.arsiv, kuru=a.kuru, urunler=a.urun, sadece_son=a.sadece_son, en_fazla=a.en_fazla)
     log.info("Özet: %s", ozet)
 
 

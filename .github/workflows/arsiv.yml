@@ -17,7 +17,7 @@ concurrency:
 jobs:
   arsivle:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -35,10 +35,18 @@ jobs:
           done
           wc -l mevcut.txt
 
-      - name: Eksik koşuları indir ve kırp
-        run: python ecmwf_arsiv.py --arsiv ARSIV --mevcut mevcut.txt -v
+      - name: HRES — en eski 2 eksik koşu (süresi dolmadan)
+        timeout-minutes: 35
+        continue-on-error: true
+        run: python ecmwf_arsiv.py --arsiv ARSIV --mevcut mevcut.txt --urun hres --en-fazla 2 -v
+
+      - name: ENS — en eski 1 eksik koşu (hafif)
+        timeout-minutes: 30
+        continue-on-error: true
+        run: python ecmwf_arsiv.py --arsiv ARSIV --mevcut mevcut.txt --urun ens --en-fazla 1 -v
 
       - name: Yeni dosyaları aylık Release'lere yükle
+        if: always()
         run: |
           shopt -s globstar nullglob
           for f in ARSIV/ecmwf/**/*.nc; do

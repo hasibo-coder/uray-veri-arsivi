@@ -111,6 +111,9 @@ def test():
         oz = A.calistir(Path(tmp2), kuru=True, simdi=simdi, client_fabrikasi=lambda u: SahteClient(), urunler=["hres"])
         print("MEVCUT ile kuru:", oz); assert oz.get("zaten_var") == 1
         A.MEVCUT.clear()
+    with tempfile.TemporaryDirectory() as tmp3:
+        oz = A.calistir(Path(tmp3), simdi=simdi, client_fabrikasi=lambda u: SahteClient(), urunler=["hres"], en_fazla=2)
+        print("en_fazla=2:", oz); assert oz.get("tamam") == 2
     print("\nTÜM TESTLER GEÇTİ")
 
 
