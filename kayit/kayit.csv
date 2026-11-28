@@ -13,3 +13,7 @@ zaman_utc,urun,kosu,tip,durum,parametreler,atlanan,dosya,boyut_kb,not
 2026-11-28 10:54,ens,2026112700,cf,bulunamadi,,2t 10u 10v 10fg tp,,,Koşu sunucuda yok (henüz yayımlanmadı veya silindi)
 2026-11-28 11:05,ens,2026112700,pf,tamam,2t 10u 10v 10fg tp,,ecmwf/ens/20261127/00z/ens_pf_bolu_koridoru_2026112700.nc,792,
 2026-11-28 11:07,ens,2026112800,cf,bulunamadi,,2t 10u 10v 10fg tp,,,Koşu sunucuda yok (henüz yayımlanmadı veya silindi)
+2026-11-28 11:24,hres,2026112600,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261126/00z/hres_fc_turkiye_2026112600.nc,1005,211,
+2026-11-28 11:27,hres,2026112606,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261126/06z/hres_fc_turkiye_2026112606.nc,814,164,
+2026-11-28 11:28,ens,2026112600,cf,bulunamadi,,10fg tp 2t,,,15,Koşu sunucuda yok (henüz yayımlanmadı veya silindi)
+2026-11-28 11:30,ens,2026112600,pf,tamam,10fg tp 2t,,ecmwf/ens/20261126/00z/ens_pf_bolu_koridoru_2026112600.nc,188,170,
