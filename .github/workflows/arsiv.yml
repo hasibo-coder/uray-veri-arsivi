@@ -1,0 +1,65 @@
+name: ECMWF arşivi
+
+on:
+  schedule:
+    - cron: "17 2,8,14,20 * * *"   # UTC; günde 4 kez, kaçırılan koşular telafi edilir
+  workflow_dispatch:
+  push:
+    paths: ["ecmwf_arsiv.py", ".github/workflows/arsiv.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ecmwf-arsiv
+  cancel-in-progress: false
+
+jobs:
+  arsivle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+
+      - name: Zaten arşivlenmiş dosyaları listele (bu ay + geçen ay)
+        run: |
+          : > mevcut.txt
+          for M in "$(date -u +%Y-%m)" "$(date -u -d '-1 month' +%Y-%m)"; do
+            gh release view "arsiv-$M" --json assets -q '.assets[].name' >> mevcut.txt 2>/dev/null || true
+          done
+          wc -l mevcut.txt
+
+      - name: Eksik koşuları indir ve kırp
+        run: python ecmwf_arsiv.py --arsiv ARSIV --mevcut mevcut.txt -v
+
+      - name: Yeni dosyaları aylık Release'lere yükle
+        run: |
+          shopt -s globstar nullglob
+          for f in ARSIV/ecmwf/**/*.nc; do
+            ad=$(basename "$f")
+            ym=$(echo "$ad" | grep -oE '[0-9]{10}\.nc$' | cut -c1-6)
+            tag="arsiv-${ym:0:4}-${ym:4:2}"
+            gh release view "$tag" >/dev/null 2>&1 || \
+              gh release create "$tag" --title "ECMWF arşivi ${ym:0:4}-${ym:4:2}" \
+                --notes "Contains modified ECMWF Open Data (CC BY 4.0). HRES: Türkiye, ENS: Bolu Dağı koridoru."
+            gh release upload "$tag" "$f" --clobber
+          done
+
+      - name: Kayıt defterini güncelle
+        if: always()
+        run: |
+          mkdir -p kayit
+          if [ -f ARSIV/kayit.csv ]; then
+            if [ -f kayit/kayit.csv ]; then tail -n +2 ARSIV/kayit.csv >> kayit/kayit.csv; else cp ARSIV/kayit.csv kayit/kayit.csv; fi
+          fi
+          git config user.name "uray-bot"
+          git config user.email "uray-bot@users.noreply.github.com"
+          git add kayit/
+          git diff --cached --quiet || git commit -m "Arşiv kaydı $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          git push || (git pull --rebase && git push)
