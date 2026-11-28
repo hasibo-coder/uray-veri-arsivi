@@ -87,7 +87,7 @@ URUNLER = [
     Urun(
         ad="ens",
         stream="enfo",
-        tipler=["cf", "pf"],
+        tipler=["pf"],  # cf açık veri indeksinde bulunamıyor (28 Kas testi); 50 pf üyesi yeterli
         kosular=[0],
         adimlar=_adimlar(0, 72, 12),
         parametreler=["10fg", "tp", "2t"],
