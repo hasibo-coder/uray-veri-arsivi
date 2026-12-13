@@ -1,5 +1,5 @@
 {
- "olusturma_utc": "2026-12-12T11:16Z",
+ "olusturma_utc": "2026-12-13T01:20Z",
  "koridor": "Bolu Dağı (D-100 geçidi + Anadolu Otoyolu O-4), 4 nokta",
  "soru": "Bu gün Bolu Dağı'nda kar/buz kaynaklı kayıtlı bir kapanma olur mu?",
  "kaynak": "ECMWF IFS ENS 0,25° (Open-Meteo Ensemble API), kontrol + 50 üye",
@@ -20,64 +20,31 @@
  "uyari": "Kayıtlı kapanma olasılığıdır; ERA5 ile eğitilmiş model IFS tahminiyle beslenir. Resmî yol durumu için KGM'yi esas alın.",
  "gunler": [
   {
-   "tarih": "2026-12-12",
+   "tarih": "2026-12-13",
    "onculuk_gun": 0,
    "etiket": "bugün",
    "durum": "tamam",
    "uye_sayisi": 51,
-   "kapanma_olasiligi": 0.0023,
+   "kapanma_olasiligi": 0.0257,
    "risk": "düşük",
-   "kontrol_kosusu": 0.002,
+   "kontrol_kosusu": 0.02,
    "yayilim": {
-    "p10": 0.0013,
-    "p50": 0.0022,
-    "p90": 0.004,
+    "p10": 0.0142,
+    "p50": 0.0223,
+    "p90": 0.0415,
     "uye_orani_p_ge_0.40": 0.0
    },
    "hava_uye_medyani": {
-    "kar_cm": 0.0,
-    "kar_2g_cm": 3.6,
-    "tmin_c": -3.6,
-    "hamle_kmh": 38.9,
-    "yagis_mm": 4.8
+    "kar_cm": 12.8,
+    "kar_2g_cm": 12.8,
+    "tmin_c": -2.7,
+    "hamle_kmh": 23.0,
+    "yagis_mm": 26.3
    },
    "hava_uye_p90": {
-    "kar_cm": 0.2,
-    "hamle_kmh": 48.6,
-    "tmin_c_p10": -5.6
-   },
-   "yan_ruzgar_viyaduk": {
-    "arac": "cekici_dorse (yüksüz) @ 80 km/s",
-    "kritik_hamle_ms": 29.3,
-    "esik_asan_uye_orani": 0.0
-   }
-  },
-  {
-   "tarih": "2026-12-13",
-   "onculuk_gun": 1,
-   "etiket": "yarın",
-   "durum": "tamam",
-   "uye_sayisi": 51,
-   "kapanma_olasiligi": 0.0251,
-   "risk": "düşük",
-   "kontrol_kosusu": 0.0207,
-   "yayilim": {
-    "p10": 0.011,
-    "p50": 0.0207,
-    "p90": 0.0442,
-    "uye_orani_p_ge_0.40": 0.0
-   },
-   "hava_uye_medyani": {
-    "kar_cm": 12.4,
-    "kar_2g_cm": 12.5,
-    "tmin_c": -2.5,
-    "hamle_kmh": 24.1,
-    "yagis_mm": 25.0
-   },
-   "hava_uye_p90": {
-    "kar_cm": 14.5,
-    "hamle_kmh": 30.6,
-    "tmin_c_p10": -4.0
+    "kar_cm": 14.4,
+    "hamle_kmh": 28.1,
+    "tmin_c_p10": -4.4
    },
    "yan_ruzgar_viyaduk": {
     "arac": "cekici_dorse (yüksüz) @ 80 km/s",
@@ -87,30 +54,63 @@
   },
   {
    "tarih": "2026-12-14",
-   "onculuk_gun": 2,
-   "etiket": "öbür gün",
+   "onculuk_gun": 1,
+   "etiket": "yarın",
    "durum": "tamam",
    "uye_sayisi": 51,
-   "kapanma_olasiligi": 0.0286,
+   "kapanma_olasiligi": 0.0406,
    "risk": "düşük",
-   "kontrol_kosusu": 0.034,
+   "kontrol_kosusu": 0.0359,
    "yayilim": {
-    "p10": 0.0145,
-    "p50": 0.0278,
-    "p90": 0.0449,
+    "p10": 0.0273,
+    "p50": 0.0386,
+    "p90": 0.0571,
     "uye_orani_p_ge_0.40": 0.0
    },
    "hava_uye_medyani": {
     "kar_cm": 0.0,
-    "kar_2g_cm": 12.4,
-    "tmin_c": -11.4,
-    "hamle_kmh": 24.8,
+    "kar_2g_cm": 12.9,
+    "tmin_c": -12.5,
+    "hamle_kmh": 25.2,
     "yagis_mm": 0.1
    },
    "hava_uye_p90": {
     "kar_cm": 0.1,
+    "hamle_kmh": 28.1,
+    "tmin_c_p10": -13.8
+   },
+   "yan_ruzgar_viyaduk": {
+    "arac": "cekici_dorse (yüksüz) @ 80 km/s",
+    "kritik_hamle_ms": 29.3,
+    "esik_asan_uye_orani": 0.0
+   }
+  },
+  {
+   "tarih": "2026-12-15",
+   "onculuk_gun": 2,
+   "etiket": "öbür gün",
+   "durum": "tamam",
+   "uye_sayisi": 51,
+   "kapanma_olasiligi": 0.0077,
+   "risk": "düşük",
+   "kontrol_kosusu": 0.008,
+   "yayilim": {
+    "p10": 0.0053,
+    "p50": 0.0072,
+    "p90": 0.011,
+    "uye_orani_p_ge_0.40": 0.0
+   },
+   "hava_uye_medyani": {
+    "kar_cm": 0.0,
+    "kar_2g_cm": 0.0,
+    "tmin_c": -9.6,
+    "hamle_kmh": 24.8,
+    "yagis_mm": 0.0
+   },
+   "hava_uye_p90": {
+    "kar_cm": 0.2,
     "hamle_kmh": 27.4,
-    "tmin_c_p10": -13.3
+    "tmin_c_p10": -11.1
    },
    "yan_ruzgar_viyaduk": {
     "arac": "cekici_dorse (yüksüz) @ 80 km/s",
