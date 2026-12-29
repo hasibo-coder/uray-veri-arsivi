@@ -161,3 +161,5 @@ zaman_utc,urun,kosu,tip,durum,parametreler,atlanan,dosya,boyut_kb,sure_sn,not
 2026-12-28 09:56,hres,2026122718,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261227/18z/hres_fc_turkiye_2026122718.nc,892,163,
 2026-12-28 10:00,hres,2026122800,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261228/00z/hres_fc_turkiye_2026122800.nc,1072,196,
 2026-12-28 10:04,ens,2026122800,pf,tamam,10fg tp 2t,,ecmwf/ens/20261228/00z/ens_pf_bolu_koridoru_2026122800.nc,217,246,
+2026-12-28 23:54,hres,2026122806,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261228/06z/hres_fc_turkiye_2026122806.nc,890,231,
+2026-12-29 00:07,hres,2026122812,fc,tamam,2t 2d 10u 10v 10fg tp msl skt ptype sf,,ecmwf/hres/20261228/12z/hres_fc_turkiye_2026122812.nc,1068,753,
